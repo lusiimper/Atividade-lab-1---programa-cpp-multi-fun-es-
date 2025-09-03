@@ -1,33 +1,39 @@
-#include <iostream>
+#include <iostream> 
+#include <cstdlib>
+#include <ctime>
+#include <vector>
 
-using namespace  std;
+using namespace std ;
 
-int recursiva (int n){
-    if (n<=1){
-        return n ;
-    }else {
 
-        return n + recursiva(n-1);
+int main (){
 
-    }
-}
+    int tamanho; 
+    cout << "digite o o tamanho do vetor ..."<<endl;
+    cin>> tamanho;
 
-int main(){
-   
-    int numero;
+    vector <double> vetordinamico(tamanho);
 
-    cout << "digite um nuumero inteiro maior que zero:"<< endl;
-    cin >> numero ;
-    
-    if (numero <= 0)
+    cout << "memoria para  "<< tamanho << " double alocada"<<endl ;
+
+
+    double soma = 0.0;
+
+    srand(time(NULL));
+
+    for (int i = 0; i < tamanho; i++)
     {
-        cout << "Por favor digite um numero inteiro maior que zero:" << endl;
+       vetordinamico[i] = (double)rand()/RAND_MAX * 100.0;
 
-    }else{
-        int resultado = recursiva(numero);
-
-        cout <<  "a soma dos " << numero <<"numeros inteiros e : " << resultado << endl;
-    
+       soma+=vetordinamico[i];
     }
 
+    for (int j = 0; j < tamanho; j++)
+    {
+        cout << vetordinamico[j] <<endl;
+
+        
+    }
+    
+    
 }

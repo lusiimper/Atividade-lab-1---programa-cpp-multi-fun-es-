@@ -1,43 +1,39 @@
-#include <iostream>
+#include <iostream> 
+#include <cstdlib>
+#include <ctime>
 
-using namespace  std;
 
-int main(){
+using namespace std ;
 
-    int largura, altura ;
-    char borda, preenchimento; 
-    char opcaoPreenchimento; 
 
-    cout << "Desenhista de Retangulos " << endl;
+int main (){
 
-    cout << "digite a altura e a largura desejada : "<<endl;
-    cin >> altura;
-    cin >> largura;
+    int tamanho; 
+    cout << "digite o o tamanho do vetor ..."<<endl;
+    cin>> tamanho;
 
-    cout << "digite o caracater das borda e do preenchimento" << endl;
-    cin >> borda;
-    cin >> preenchimento;
+    double* vetordinamico = new double[tamanho];
 
-    cout << "voce deseja desenhar o quadrado : "<< endl;
-    cin >> opcaoPreenchimento;
-    
-    cout << "--- seu retangulo ---" << endl;
+    cout << "memoria para  "<< tamanho << " double alocada"<<endl ;
 
-    for (int i = 1; i<= altura;i++){
 
-        for (int j = 1; j <= largura;j++){
+    double soma = 0.0;
 
-            if (i == 1 || i == altura || j == 1 || j == largura){
-                cout << borda;
-            }else{
-                if(opcaoPreenchimento == 's' || opcaoPreenchimento == 'S'){
-                    cout << preenchimento;
-                }else{
-                    cout << " ";
-                }
-            }
-        }
-         cout << " " <<endl; 
+    srand(time(NULL));
+
+    for (int i = 0; i < tamanho; i++)
+    {
+       vetordinamico[i] = (double)rand()/RAND_MAX * 100.0;
+
+       soma+=vetordinamico[i];
     }
-   
+
+    for (int j = 0; j < tamanho; j++)
+    {
+        cout << vetordinamico[j] <<endl;
+
+        
+    }
+    
+    delete[] vetordinamico;
 }
